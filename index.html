@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="Style.css">
+  
+  <title>Frontend Mentor | Contact form</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+  <form id="form-control" novalidate>
+    <h3>Contact Us</h3>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="prenom" class="fist-name">First Name</label>
+        <input type="text" name="Prenom" id="Prenom" required> <!-- This field is required -->
+        <small class="erreur" style="color: red;"></small>
+      </div>
+
+      <div class="form-field">  
+        <label for="nom" class="last-name">Last Name</label>
+        <input type="text" name="nom" id="nom" required> <!--This field is required -->
+        <small class="erreur" style="color: red;"></small>
+      </div>
+    </div>
+    
+
+    <div class="email">
+      <label for="mail">Email Address</label>
+      <input type="email" name="Mail" id="mail" required> <!-- Please enter a valid email address -->
+      <small class="erreur" style="color: red;"></small>
+
+    </div>
+    
+    <div class="query-type">
+      <label for="Type">Query Type</label>
+      <div class="query-input">
+        <label class="input-radio">
+          <input type="radio" name="queryType" id="radio" value="general">
+          General Enquiry
+        </label>
+
+        <label class="input-radio">
+          <input type="radio" name="queryType" id="radio" value="support">
+          Support Request
+        </label>
+      </div>
+          <small class="erreur" style="color: red;"></small>
+    </div>
+    
+    <div class="message">
+      <label for="message">Message</label>
+      <textarea name="Message" id="message"  required></textarea>
+      <small class="erreur" style="color: red;"></small>
+    </div>
+    
+    <div class="checkbox">
+      <input type="checkbox" name="checkbox" id="checkbox">I consent to being contacted by the team
+      <small class="erreur" style="color: red;"></small>
+    </div>
+    <!--To submit this form, please consent to being contacted -->
+
+    <div class="submit">
+      <button type="submit">Envoyer</button>
+    </div>
+
+   <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
+      Coded by <a href="https://github.com/">Jewrign Coder</a>.
+  </div>
+  </form>
+
+
+  <script type="text/javascript">
+    const form = document.getElementById("form-control");
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let valid = true;
+      document.querySelectorAll(".erreur").forEach(e => e.textContent = "");
+
+      const nom = document.getElementById("nom");
+      const Prenom = document.getElementById("Prenom");
+      const mail = document.getElementById("mail");
+      const radios = document.querySelectorAll('input[name="queryType"]');
+      const message = document.getElementById("message");
+      const checkbox = document.getElementById("checkbox");
+
+      if (!nom.value.trim()) {
+        nom.nextElementSibling.textContent = "* Veullier entrer votre nom";
+        valid = false;
+      }
+
+
+       if (!Prenom.value.trim()) {
+        Prenom.nextElementSibling.textContent = "* Veullier entrer votre prenom";
+        valid = false;
+      }
+
+       if (!mail.value.trim()) {
+        mail.nextElementSibling.textContent = "* Veullier entrer votre email";
+        valid = false;
+      }
+
+      let checked = false;
+      radios.forEach(r => {
+        if (r.checked) checked = true;
+      });
+      if (!checked) {
+        document.querySelector(".query-type .erreur").textContent =
+          "* Veuillez cocher une case";
+        valid = false;
+      }
+
+       if (!message.value.trim()) {
+        message.nextElementSibling.textContent = "* Veullier ecrire quelques choses ici";
+        valid = false;
+      }
+
+      if (!checkbox.checked) {
+        checkbox.nextElementSibling.textContent = "* Veullier confirmer svp";
+        valid = false;
+      }
+
+      if (valid){
+        alert("Envoyer avec succes !");
+        form.submit();
+      };
+
+
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+body{
+    background-color: hsl(148, 38%, 91%);
+    box-sizing: border-box;
+}
+
+form{
+    position: relative;
+    align-items: center;
+    width: 40%;
+    margin: 80px auto;
+    background-color: hsl(0, 0%, 100%);
+    border-radius: 15px;
+    Font-size : 16px;
+    padding: 30px;
+}
+
+h3{ 
+    font-size: 20px; 
+    font-family: "Karla", sans-serif;
+    font-weight: bold;
+    color:   hsl(169, 82%, 27%)
+}
+
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+    gap: 20px; /* espace entre les colonnes */
+    margin-bottom: 12px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column; /* label au-dessus de l'input */
+}
+
+.form-grid label{
+    padding-bottom: 10px;
+    color:  hsl(186, 15%, 59%);
+    font-family: "Karla", sans-serif;
+}
+.form-field input{
+    height: 30px;
+    border: 1px solid  hsl(186, 15%, 59%);
+    border-radius: 7px;
+    padding: 5px 5px;
+}
+
+.email{
+    width: 100%;
+    margin-top: 20px;
+}
+.email label{
+    display: block;
+    padding-bottom: 10px;
+    color:  hsl(186, 15%, 59%);
+    font-family: "Karla", sans-serif;
+}
+.email input{
+    display: block;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    height: 30px;
+    border: 1px solid  hsl(186, 15%, 59%);
+    border-radius: 7px;
+}
+
+.query-type{
+     margin-top: 20px;
+}
+
+.query-type label{
+    display: block;
+    color:  hsl(186, 15%, 59%);
+    font-family: "Karla", sans-serif;
+    padding-bottom: 10px;
+}
+
+.query-input{
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* deux colonnes égales */
+    gap: 20px; /* espace entre les colonnes */
+    
+}
+
+.input-radio{
+    height: 30px;
+    border: 1px solid  hsl(186, 15%, 59%);
+    border-radius: 7px;
+    padding: 10px;
+    padding-left: 7px; 
+    color:  hsl(186, 15%, 59%);
+}
+
+.input-radio input[type="radio"] {
+    accent-color: hsl(169, 82%, 27%);
+}
+
+.checkbox input[type="checkbox"] {
+    accent-color: hsl(169, 82%, 27%);;
+}
+
+.message label{
+    display: block;
+    padding-bottom: 10px;
+    color:  hsl(186, 15%, 59%);
+    font-family: "Karla", sans-serif;
+    margin-top: 20px;
+}
+.message textarea{
+    display: block;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    height: 150px;
+    border: 1px solid  hsl(186, 15%, 59%);
+    border-radius: 7px;
+
+}
+
+.checkbox{
+    display: block;
+    color:  hsl(186, 15%, 59%);
+    font-family: "Karla", sans-serif;
+    text-transform: lowercase;
+    margin-top: 20px;
+}
+
+.submit button{
+    display: block;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    background-color: hsl(169, 82%, 27%);
+    font-family: "Karla", sans-serif;
+    font-weight: bold;
+    color: hsl(148, 38%, 91%);
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: all 1s ease;
+}
+
+.submit button:hover{
+    background-color:  hsl(0, 0%, 100%);
+    border: 1px solid hsl(169, 82%, 27%);
+    color: hsl(169, 82%, 27%);
+    transform: scale(1.02) translateY(-5px);
+    
+}
+
+.erreur {
+  font-size: 0.8rem; 
+  font-family: "Karla", sans-serif;       
+  margin-top: 0;          
+  display: block;   
+}
+
+
+@media(max-width: 1000px){
+    form{
+    position: relative;
+    align-items: center;
+    width: 40%;
+    margin: 40px auto;
+    padding: 30px;
+}
+}
+
+@media(max-width: 900px){
+    form{
+        position: relative;
+        align-items: center;
+        width: 60%;
+        margin: 40px auto;
+        padding: 30px;
+    }
+}
+
+@media(max-width: 600px){
+    form{
+        position: relative;
+        align-items: center;
+        width: 80%;
+        margin: 40px auto;
+        padding: 30px;
+    }
+}
+
+@media(max-width: 500px){
+    form{
+        position: relative;
+        align-items: center;
+        width: 80%;
+        margin: 40px auto;
+        padding: 30px;
+    }
+    .form-grid{
+        display: grid;
+        grid-template-columns: 1fr; 
+        gap: 15px; 
+        margin-bottom: 12px;
+    }
+
+}
+
+@media(max-width: 400px){
+    .query-input{
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+}
